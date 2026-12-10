@@ -50,4 +50,17 @@ Use these conclusions:
 
 Reserve `confirmed covered` for article-specific confirmation supplied by the institution/publisher. Never promise zero payable cost from an agreement headline. Provide the relevant library/eligibility link and one concrete question to resolve remaining uncertainty; do not contact anyone automatically.
 
-For examples of rule complexity, see [Saarland University's publisher agreements](https://www.sulb.uni-saarland.de/en/academic-services/open-access-at-saarland-university/open-access-agreements-with-publishers). This is an illustration, not a default institution or a reusable eligibility finding. Recheck the user's actual institution on each request.
+## Northwestern University Libraries
+
+Start with the [Journals with APC Agreements finder](https://www.library.northwestern.edu/resources/journals-with-apc-agreements/) for Northwestern authors on the Evanston or Chicago campus. Use the [Open Access Publishing guide](https://www.library.northwestern.edu/use-the-libraries/research-teaching/open-access-publishing/) for agreement terms and the publisher's agreement page for exact title coverage, restrictions, and workflow.
+
+1. Search for each suitable journal by eISSN first, then by exact title if needed. Compare the title and publisher with the official journal page. Treat the finder's discipline filters as browsing aids and verify scope on the journal's own site.
+2. Check the corresponding author's campus, the journal's OA model, article type, required license, and the date specified by that agreement. Record the waiver or discount and verify any exclusions, caps, approval requirements, and other charges. Record which conditions are still pending.
+3. If the finder has no match, check the publisher and the library's current agreement guide. A separate agreement or departmental membership may apply. If the interactive finder is unavailable, use the current agreement guide and publisher title list, or a user-supplied export with its source and date. Mark unverified coverage as unresolved.
+4. Explain whether expected payable cost affected the order. Give the list APC, the supported waiver or discount, and the estimated author-payable total with its assumptions. Use the comparative cost preference only after checking scope and binding requirements.
+
+Example request:
+
+> Use `$journal-suggester` to recommend journals for my original research article. The corresponding author is affiliated with Northwestern University's Evanston campus. Check Northwestern Libraries' APC agreements and prioritize lower-cost open access among similarly suitable journals. My preferred license is CC BY. Flag any funding conditions I still need to confirm. Abstract follows.
+
+For example, if two journals fit equally well and one has a documented full waiver that appears to apply to the author's campus, article type, license, and expected acceptance date, prefer it over a journal with a higher supported payable cost. If access to the waiver depends on an unknown quota or future renewal, report the condition and show the cost without coverage. Recheck the terms for each request.

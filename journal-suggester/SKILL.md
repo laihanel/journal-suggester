@@ -15,6 +15,8 @@ Reuse preferences already provided. Ask one compact clarification when the abstr
 
 Useful optional inputs: indexing/tier requirements, hard APC ceiling and currency, OA or funder requirements, decision/publication deadline, excluded journals, institution and corresponding-author eligibility, and a few relevant published DOIs. Distinguish mandatory constraints from preferences. If the user requests an APC agreement check without naming an institution, ask for it while proceeding with scope discovery.
 
+When the user requests Northwestern funding or identifies Northwestern University as the corresponding author's affiliation, start the APC check with [Northwestern University Libraries](references/apc-agreements.md#northwestern-university-libraries). Among journals with comparable scope fit that meet binding requirements, favor the lowest supported author-payable cost by default. When costs are comparable and the user prefers OA, favor the eligible OA route. Follow the user's stated priorities when they differ. A listing alone does not establish coverage or budget compliance.
+
 ## Discover and verify candidates
 
 1. Extract several focused combinations of topic, method, and application terms. Do not send unpublished abstracts or identifying details to external matchers without authorization covering that service; default external literature searches to generic topical phrases. References and public seed DOIs can support discovery.
@@ -24,6 +26,14 @@ Useful optional inputs: indexing/tier requirements, hard APC ceiling and currenc
 5. Check required indexing, relevant dated metrics, speed definitions, OA routes, and mandatory charges against authoritative sources. For agreement checks, read [apc-agreements.md](references/apc-agreements.md). Recheck time-sensitive facts for the current request.
 6. Eliminate confirmed scope mismatches and binding-constraint failures. Keep unresolved eligibility or missing scope evidence visibly provisional and separate from verified finalists. Never silently relax a hard requirement to fill a shortlist.
 7. Rank passing candidates using the user's priorities. If none are specified, favor strong scope and audience fit, then practical speed/cost tradeoffs; use impact as supporting context. Show distinct best-fit, faster, or lower-cost choices when the evidence supports them. Do not impose challenge/target/safety tiers or numerical weights.
+
+## Optional publisher browser mode
+
+When the user requests publisher web-form results, follow [publisher-browser.md](references/publisher-browser.md) for the Elsevier, Wiley, and Springer Nature forms. Ask before entering the abstract unless the user has already explicitly authorized sharing that abstract with the named providers for this run. Use visible browser controls and public webpages for the entire mode. Return each provider's first five results in display order with Northwestern APC coverage. Apply the standard discovery and shortlist workflow separately if the user also requests a recommendation.
+
+## Optional independent review
+
+Run the standard workflow by default. When the user explicitly asks for multi-agent mode or independent verification for a journal shortlist, act as the lead and follow [independent-review.md](references/independent-review.md) after drafting candidates and before delivering the recommendation. Use one reviewer subagent when supported and permitted. If the review is unavailable or incomplete, complete the lead's verification and disclose the extent of independent review. For delegation in publisher browser mode, follow the handoff rules in [publisher-browser.md](references/publisher-browser.md#optional-delegation).
 
 ## Evidence discipline
 

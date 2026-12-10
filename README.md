@@ -49,6 +49,16 @@ The user- and project-level directories follow the [official OpenAI installation
 
 Invoke it explicitly with `$journal-suggester`, then provide your abstract and any important constraints. An installed skill can also be selected automatically when a request matches its description.
 
+| Use case | Start with |
+| --- | --- |
+| Build a shortlist from an abstract | [Basic recommendation](#basic-recommendation) |
+| Find journals for a systematic review | [Check whether a journal accepts your article type](#check-whether-a-journal-accepts-your-article-type) |
+| Apply a hard budget or indexing requirement | [Cost, indexing, and timing preferences](#apply-cost-indexing-and-timing-preferences) |
+| Find funded open access through Northwestern | [Prioritize Northwestern APC coverage](#prioritize-northwestern-apc-coverage) |
+| Check advice from a publisher finder | [Compare known journals or imported suggestions](#compare-known-journals-or-imported-suggestions) |
+| Ask a second agent to audit the shortlist | [Independent shortlist review](#request-independent-shortlist-review) |
+| Get publisher matches and delegate funding checks | [Multi-agent browser run](#run-the-publisher-forms-with-an-apc-reviewer) |
+
 ### Basic recommendation
 
 ```text
@@ -61,6 +71,20 @@ Abstract: [your abstract]
 ```
 
 If no preferences are supplied, the skill assumes balanced priorities, no metric floor, unknown APC budget, and no institutional agreement. It does not estimate acceptance probability or assign a journal tier from abstract wording.
+
+### Check whether a journal accepts your article type
+
+```text
+Use $journal-suggester to find journals for a systematic review of
+formative feedback in undergraduate engineering courses.
+
+Article type: Systematic review without meta-analysis
+Abstract: [your abstract]
+
+Check the official author guidelines for unsolicited systematic reviews.
+Flag any invitation or meta-analysis requirement. For each finalist,
+link to a recent review that uses a similar method or serves a similar audience.
+```
 
 ### Apply cost, indexing, and timing preferences
 
@@ -95,6 +119,23 @@ Identify journal exclusions, operative dates, caps, and remaining charges.
 
 An institutional agreement does not automatically mean a zero-cost article. Final eligibility may depend on approval, acceptance date, and remaining funding.
 
+### Prioritize Northwestern APC coverage
+
+```text
+Use $journal-suggester to find journals for my original research article.
+The corresponding author is affiliated with Northwestern University's
+Evanston campus. Prioritize lower-cost open access among journals with
+comparable scope fit. CC BY is required.
+
+Expected acceptance period: [month/year or unknown]
+Title: [your title]
+Abstract: [your abstract]
+
+Check each finalist in the Northwestern APC finder and confirm the publisher's
+terms. Show the list APC, expected payable APC, remaining mandatory charges,
+and the deadline for eligibility. Flag any coverage that depends on renewal.
+```
+
 ### Compare known journals or imported suggestions
 
 ```text
@@ -105,6 +146,54 @@ I have attached a publisher-suggester CSV. Treat its scores as discovery
 leads and independently verify the journal scopes and publication policies.
 
 Abstract: [your abstract]
+```
+
+### Request independent shortlist review
+
+```text
+Use $journal-suggester in multi-agent mode. Have an independent reviewer
+verify the shortlist against official scope, article type, related papers,
+and my hard requirements before you finalize the recommendations.
+
+Article type: Original research
+Abstract: [your abstract]
+Hard requirements: [if any]
+```
+
+This mode runs when requested and when the agent environment supports subagents. The lead builds the shortlist and gives one reviewer the manuscript profile, requirements, and an unranked list of candidates. The reviewer checks the evidence independently. The lead resolves material disagreements against the sources and reports any uncertainty that affects the recommendation.
+
+If subagent review is unavailable or incomplete, the lead finishes with the evidence it can verify and reports what received independent review. See the [review workflow](journal-suggester/references/independent-review.md).
+
+### Run the publisher web forms
+
+```text
+Use $journal-suggester in publisher browser mode. Ask before sharing my
+abstract with Elsevier, Wiley, and Springer Nature. Use their web forms
+without APIs. Return the top five from each in the order shown and check
+Northwestern Evanston APC coverage.
+
+Title: [your title]
+Abstract: [your abstract]
+```
+
+This mode requires browser access and your authorization to share the abstract with the named providers. You can request multi-agent work to delegate APC checks using journal identifiers. The lead handles the publisher forms. See the [browser workflow](journal-suggester/references/publisher-browser.md).
+
+### Run the publisher forms with an APC reviewer
+
+```text
+Use $journal-suggester in publisher browser mode with one APC reviewer.
+Ask for my permission before entering the abstract into the Elsevier, Wiley,
+or Springer Nature web forms. Use the browser for the entire run.
+
+Title: [your title]
+Abstract: [your abstract]
+Article type: Original research
+Corresponding author affiliation: Northwestern University, Evanston
+
+Return each provider's first five results in display order, with the listed
+OA APC and any match score shown. Give the reviewer only journal identifiers,
+public links, and the eligibility details needed for the APC check. Show the
+agreement deadline and flag journals where the provider and library disagree.
 ```
 
 ## What to expect
@@ -219,6 +308,8 @@ journal-suggester/
 │   └── crossref.py
 └── references/
     ├── evaluation.md
+    ├── independent-review.md
+    ├── publisher-browser.md
     ├── sources-and-integrations.md
     ├── apc-agreements.md
     └── output.md
